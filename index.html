@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>한국사회복지서비스협회 - 발달장애인 전생애 맞춤형 돌봄 서비스</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        deepblue: {
+                            50: '#f0f3fa',
+                            100: '#e1e7f5',
+                            200: '#c5cee9',
+                            500: '#1E3B8A', /* Main Deep Blue */
+                            600: '#172e6d',
+                            700: '#112251',
+                            900: '#0c1737',
+                        },
+                        mint: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            400: '#34D399',
+                            500: '#10B981', /* Main Mint */
+                            600: '#059669',
+                            700: '#047857',
+                        },
+                        pointorange: {
+                            50: '#fff7ed',
+                            100: '#ffedd5',
+                            500: '#F97316', /* Point Orange */
+                            600: '#ea580c',
+                        },
+                    },
+                    fontFamily: {
+                        sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'Noto Sans KR', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts & FontAwesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Noto Sans KR', 'Pretendard', sans-serif;
+            background-color: #F8FAFC;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 99px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+        /* Premium Reveal Animations on Scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden text-slate-800">
+
+    <!-- Sticky Navigation -->
+    <header class="fixed top-0 left-0 z-50 w-full transition-all duration-300 bg-white/95 backdrop-blur-md shadow-sm" id="main-header">
+        <div class="container mx-auto px-4 py-4 md:py-5 flex items-center justify-between max-w-7xl">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-2">
+                <div class="w-10 h-10 bg-gradient-to-tr from-deepblue-500 to-mint-500 rounded-xl flex items-center justify-center text-white font-bold shadow-md shadow-mint-500/20">
+                    <i class="fa-solid fa-hands-holding-child text-lg"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-extrabold text-lg md:text-xl tracking-tight text-deepblue-900 leading-none">한국사회복지서비스협회</span>
+                    <span class="text-[9px] tracking-wider text-slate-400 mt-1 uppercase font-bold">Korea Social Welfare Service Association</span>
+                </div>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex items-center gap-8 font-medium text-slate-600">
+                <a href="#about" class="hover:text-deepblue-500 transition-colors">협회소개</a>
+                <a href="#eligibility" class="hover:text-deepblue-500 transition-colors">이용안내</a>
+                <a href="#services" class="hover:text-deepblue-500 transition-colors">핵심서비스</a>
+                <a href="#gallery" class="hover:text-deepblue-500 transition-colors">활동현장</a>
+                <a href="#reviews" class="hover:text-deepblue-500 transition-colors">보호자후기</a>
+                <a href="#contact" class="hover:text-deepblue-500 transition-colors">간편문의</a>
+            </nav>
+
+            <!-- Desktop CTA -->
+            <div class="hidden md:flex items-center gap-3">
+                <a href="#contact" class="px-5 py-2.5 bg-deepblue-500 hover:bg-deepblue-600 text-white font-semibold rounded-full shadow-lg shadow-deepblue-500/20 transition-all hover:-translate-y-0.5 text-sm">
+                    맞춤형 상담신청
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle Button -->
+            <button class="md:hidden flex items-center text-slate-800 focus:outline-none" id="menu-toggle">
+                <i class="fa-solid fa-bars text-2xl" id="menu-icon"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div class="hidden md:hidden bg-white border-t border-slate-100 transition-all duration-300" id="mobile-menu">
+            <div class="px-6 py-4 flex flex-col gap-4 font-medium text-slate-700">
+                <a href="#about" class="py-2 border-b border-slate-50 hover:text-deepblue-500" onclick="toggleMenu()">협회소개</a>
+                <a href="#eligibility" class="py-2 border-b border-slate-50 hover:text-deepblue-500" onclick="toggleMenu()">이용안내</a>
+                <a href="#services" class="py-2 border-b border-slate-50 hover:text-deepblue-500" onclick="toggleMenu()">핵심서비스</a>
+                <a href="#gallery" class="py-2 border-b border-slate-50 hover:text-deepblue-500" onclick="toggleMenu()">활동현장</a>
+                <a href="#reviews" class="py-2 border-b border-slate-50 hover:text-deepblue-500" onclick="toggleMenu()">보호자후기</a>
+                <a href="#contact" class="py-2 border-b border-slate-50 hover:text-deepblue-500" onclick="toggleMenu()">간편문의</a>
+                <div class="flex flex-col gap-2 pt-2 pb-4">
+                    <a href="#contact" class="w-full py-3 bg-deepblue-500 hover:bg-deepblue-600 text-white text-center font-semibold rounded-xl shadow-lg" onclick="toggleMenu()">
+                        상담 신청하기
+                    </a>
+                    <a href="https://pf.kakao.com" target="_blank" class="w-full py-3 bg-[#FEE500] hover:bg-[#FEE500]/90 text-[#191919] text-center font-semibold rounded-xl flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-comment text-lg"></i> 카카오톡 간편상담
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero / Main Visual Section -->
+    <section class="relative pt-28 pb-20 md:pt-40 md:pb-32 bg-gradient-to-b from-deepblue-50 via-white to-[#F8FAFC] overflow-hidden min-h-[90vh] flex items-center">
+        <!-- Background Decorative Elements -->
+        <div class="absolute -top-40 -right-40 w-96 h-96 bg-mint-100 rounded-full mix-blend-multiply filter blur-3xl opacity-50"></div>
+        <div class="absolute bottom-10 -left-10 w-80 h-80 bg-deepblue-100 rounded-full mix-blend-multiply filter blur-3xl opacity-50"></div>
+        <div class="absolute top-1/2 left-1/3 w-12 h-12 bg-pointorange-500/10 rounded-full filter blur-xl"></div>
+
+        <div class="container mx-auto px-4 max-w-7xl relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                
+                <!-- Text Area -->
+                <div class="lg:col-span-6 flex flex-col items-center lg:items-start text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 bg-mint-50 border border-mint-200 rounded-full text-mint-600 font-bold text-xs sm:text-sm mb-6 animate-pulse">
+                        <span class="w-2 h-2 rounded-full bg-mint-500"></span>
+                        따뜻한 일상을 나누는 든든한 동반자
+                    </div>
+                    <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-5xl font-black text-slate-900 leading-tight md:leading-snug mb-6">
+                        함께 살아가는 복지의<br class="hidden sm:inline">
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-deepblue-500 via-deepblue-600 to-mint-500">새로운 기준</span>을 세웁니다
+                    </h1>
+                    <p class="text-base sm:text-lg text-slate-600 mb-8 max-w-lg leading-relaxed font-light">
+                        발달장애인의 가치 있는 하루와 전생애 자립을 응원합니다. 대구 최고의 인프라와 자체 기숙사 운영을 바탕으로 청소년부터 대학생, 성인기까지 공백 없는 맞춤 케어를 실현합니다.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+                        <a href="#contact" class="px-8 py-4 bg-pointorange-500 hover:bg-pointorange-600 text-white font-bold rounded-full shadow-lg shadow-pointorange-500/30 transition-all hover:-translate-y-1 text-center">
+                            서비스 신청하기 <i class="fa-solid fa-arrow-right ml-2 text-sm"></i>
+                        </a>
+                        <a href="#services" class="px-8 py-4 bg-white hover:bg-slate-50 text-deepblue-500 border border-slate-200 font-bold rounded-full shadow-sm transition-all hover:-translate-y-1 text-center">
+                            핵심서비스 보기
+                        </a>
+                    </div>
+
+                    <!-- Trust indicators -->
+                    <div class="mt-12 pt-8 border-t border-slate-200 w-full flex flex-wrap justify-center lg:justify-start gap-8 text-slate-500 text-xs sm:text-sm">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-shield-halved text-mint-500 text-lg"></i>
+                            <span>공식 등록 비영리민간단체 (공신력 확보)</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-user-check text-mint-500 text-lg"></i>
+                            <span>대구·경산·달성·경북 거주 대상자</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Image Area with fallbacks -->
+                <div class="lg:col-span-6 relative">
+                    <div class="relative mx-auto max-w-md lg:max-w-none">
+                        <!-- Background Gradient Card Glow -->
+                        <div class="absolute -inset-1.5 bg-gradient-to-r from-mint-400 to-deepblue-500 rounded-[2.5rem] blur opacity-30"></div>
+                        
+                        <!-- Main Frame -->
+                        <div class="relative bg-white p-4 rounded-[2.5rem] shadow-2xl">
+                            <div class="overflow-hidden rounded-[2rem] aspect-[4/3] relative">
+                                <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&q=80&w=800" 
+                                     alt="보호자와 발달장애인이 환하게 웃고 있는 복지 현장" 
+                                     class="w-full h-full object-cover transform hover:scale-105 transition-transform duration-700"
+                                     onerror="this.onerror=null; this.src='https://placehold.co/800x600/1e3b8a/ffffff?text=Korea+Social+Welfare+Service';">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
+                                <div class="absolute bottom-6 left-6 text-white text-left">
+                                    <p class="text-xs font-semibold text-mint-200 opacity-90">체계적인 자립 동반</p>
+                                    <h3 class="text-lg sm:text-xl font-bold mt-1">"자녀가 매일 밝게 웃으며 일어납니다"</h3>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mini Floating Card 1 -->
+                        <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-2xl shadow-xl flex items-center gap-3 border border-slate-100 animate-bounce" style="animation-duration: 3.5s;">
+                            <div class="w-12 h-12 rounded-xl bg-mint-50 flex items-center justify-center text-mint-500">
+                                <i class="fa-solid fa-hotel text-2xl"></i>
+                            </div>
+                            <div class="text-left">
+                                <h4 class="font-bold text-slate-800 text-xs sm:text-sm">자체 안심 기숙사</h4>
+                                <p class="text-xs text-mint-600 font-extrabold">방학 중 기숙 완비</p>
+                            </div>
+                        </div>
+
+                        <!-- Mini Floating Card 2 -->
+                        <div class="absolute -top-6 -right-6 bg-white p-4 rounded-2xl shadow-xl flex items-center gap-3 border border-slate-100 animate-pulse">
+                            <div class="w-10 h-10 rounded-full bg-pointorange-500 flex items-center justify-center text-white text-sm">
+                                <i class="fa-solid fa-heart"></i>
+                            </div>
+                            <div class="text-left">
+                                <p class="font-bold text-slate-800 text-xs">보호자 정서 케어</p>
+                                <p class="text-[10px] text-slate-400">마음 안심 가족 지원</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sticky Mobile CTA Bar -->
+    <div class="md:hidden fixed bottom-4 left-4 right-4 z-40 bg-white/95 backdrop-blur shadow-2xl rounded-2xl border border-slate-100 p-3 flex gap-2">
+        <a href="#contact" class="flex-1 py-3.5 bg-deepblue-500 hover:bg-deepblue-600 text-white font-bold rounded-xl text-center text-sm shadow-md transition-all active:scale-95">
+            맞춤 상담신청
+        </a>
+        <a href="https://pf.kakao.com" target="_blank" class="px-5 py-3.5 bg-[#FEE500] hover:bg-[#FEE500]/95 text-[#191919] font-bold rounded-xl text-center text-sm flex items-center justify-center gap-1.5 shadow-sm active:scale-95">
+            <i class="fa-solid fa-comment text-base"></i> 카카오톡
+        </a>
+    </div>
+
+    <!-- Association Introduction (About) Section -->
+    <section id="about" class="py-20 md:py-28 bg-white overflow-hidden">
+        <div class="container mx-auto px-4 max-w-7xl">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                
+                <!-- Left: Pattern Visual -->
+                <div class="lg:col-span-5 relative order-2 lg:order-1">
+                    <div class="relative w-72 h-72 sm:w-80 sm:h-80 mx-auto">
+                        <!-- Abstract layered circles -->
+                        <div class="absolute inset-0 bg-mint-500/10 rounded-full animate-ping" style="animation-duration: 4s;"></div>
+                        <div class="absolute inset-4 bg-deepblue-500/5 rounded-full"></div>
+                        <div class="absolute inset-8 bg-gradient-to-tr from-deepblue-500/10 to-mint-500/10 rounded-full flex flex-col items-center justify-center text-center p-6 shadow-inner">
+                            <span class="text-deepblue-500 font-extrabold text-4xl sm:text-5xl">공신력</span>
+                            <span class="text-slate-500 text-xs sm:text-sm font-semibold mt-2">정부 등록 비영리단체</span>
+                        </div>
+
+                        <!-- Top-Left floating card -->
+                        <div class="absolute -top-4 -left-8 bg-white px-4 py-3 rounded-xl shadow-lg border border-slate-100 text-center">
+                            <span class="block text-xs font-semibold text-slate-400">발달장애인 지원</span>
+                            <span class="block text-sm font-bold text-mint-500 mt-0.5">전과정 자립 케어</span>
+                        </div>
+                        
+                        <!-- Bottom-Right floating card -->
+                        <div class="absolute -bottom-4 -right-8 bg-white px-4 py-3 rounded-xl shadow-lg border border-slate-100 text-center">
+                            <span class="block text-xs font-semibold text-slate-400">보호자 전폭 지지</span>
+                            <span class="block text-sm font-bold text-pointorange-500 mt-0.5">휴식 및 힐링 제공</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Text Contents -->
+                <div class="lg:col-span-7 reveal order-1 lg:order-2">
+                    <span class="text-mint-500 font-extrabold text-sm uppercase tracking-widest mb-2 block text-center lg:text-left">ABOUT US</span>
+                    <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 leading-snug mb-6 text-center lg:text-left">
+                        가족의 돌봄 부담은 줄이고,<br>
+                        당사자의 주체적 삶은 행복하게!
+                    </h2>
+                    <p class="text-slate-600 mb-8 leading-relaxed font-light text-center lg:text-left">
+                        한국사회복지서비스협회는 일방적인 시혜성 지원에서 벗어나, 발달장애인이 당당한 지역사회의 일원으로 스스로 자립할 수 있는 최신의 복지 솔루션을 개발합니다. 대구 서구, 수성구, 달서구의 풍부한 인프라와 전문 강사진을 통해 아동·청소년기의 안전 돌봄부터 대학생 방학 기숙사 거주, 나아가 청장년기의 안정적인 취업 기회 창출까지 완벽한 생애주기별 사다리를 마련합니다.
+                    </p>
+
+                    <!-- Core Values / 3 Elements Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 text-left">
+                        <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100 hover:border-mint-200 transition-all duration-300">
+                            <div class="w-10 h-10 bg-mint-500/10 rounded-xl text-mint-600 flex items-center justify-center text-lg mb-4">
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </div>
+                            <h4 class="font-bold text-slate-900 mb-2">공신력과 전문성</h4>
+                            <p class="text-xs text-slate-500 leading-relaxed">행정청 등록 비영리단체로서 훈련된 전담 돌봄사 및 체계적 시스템을 가동합니다.</p>
+                        </div>
+                        <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100 hover:border-mint-200 transition-all duration-300">
+                            <div class="w-10 h-10 bg-deepblue-500/10 rounded-xl text-deepblue-500 flex items-center justify-center text-lg mb-4">
+                                <i class="fa-solid fa-graduation-cap"></i>
+                            </div>
+                            <h4 class="font-bold text-slate-900 mb-2">기숙형 생활훈련</h4>
+                            <p class="text-xs text-slate-500 leading-relaxed">전국 복지기관 중 드물게 전문 기숙사를 완비해 방학 중 배움 단절 없는 연수 활동을 이끕니다.</p>
+                        </div>
+                        <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100 hover:border-mint-200 transition-all duration-300">
+                            <div class="w-10 h-10 bg-pointorange-500/10 rounded-xl text-pointorange-500 flex items-center justify-center text-lg mb-4">
+                                <i class="fa-solid fa-circle-nodes"></i>
+                            </div>
+                            <h4 class="font-bold text-slate-900 mb-2">유기적 지역 연계</h4>
+                            <p class="text-xs text-slate-500 leading-relaxed">대구, 경산, 달성을 포함한 다각적인 구인 기업 파트너십으로 최적의 채용을 보장합니다.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Eligibility & 3 Branches Section -->
+    <section id="eligibility" class="py-20 md:py-28 bg-[#F8FAFC]">
+        <div class="container mx-auto px-4 max-w-7xl">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
+                <!-- Eligibility Card (Left) -->
+                <div class="lg:col-span-5 bg-gradient-to-br from-deepblue-50 to-mint-50/50 p-8 md:p-10 rounded-[2.5rem] border border-deepblue-100/50 shadow-xl reveal flex flex-col justify-between">
+                    <div>
+                        <span class="text-deepblue-500 font-extrabold text-xs uppercase tracking-widest mb-2 block">ELIGIBILITY</span>
+                        <h3 class="text-2xl sm:text-3xl font-black text-slate-900 mb-6 leading-snug">누가 이용할 수 있나요?</h3>
+                        
+                        <div class="space-y-5">
+                            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100/80 flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-mint-500/10 text-mint-600 flex items-center justify-center flex-shrink-0">
+                                    <i class="fa-solid fa-id-card text-lg"></i>
+                                </div>
+                                <div class="text-left">
+                                    <h4 class="font-bold text-slate-800 text-sm mb-1">핵심 대상 자격</h4>
+                                    <p class="text-xs text-slate-500 leading-relaxed font-light">발달장애인 지정을 받은 <strong class="text-deepblue-950 font-bold">복지카드 소유자</strong></p>
+                                </div>
+                            </div>
+
+                            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100/80 flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-deepblue-500/10 text-deepblue-600 flex items-center justify-center flex-shrink-0">
+                                    <i class="fa-solid fa-map-location-dot text-lg"></i>
+                                </div>
+                                <div class="text-left">
+                                    <h4 class="font-bold text-slate-800 text-sm mb-1">서비스 적용 대상 지역</h4>
+                                    <p class="text-xs text-slate-500 leading-relaxed font-light"><strong class="text-deepblue-950 font-bold">대구광역시, 경산시, 달성군</strong> 및 <strong class="text-deepblue-950 font-bold">경상북도 일대</strong> 거주자</p>
+                                </div>
+                            </div>
+
+                            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100/80 flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-pointorange-500/10 text-pointorange-500 flex items-center justify-center flex-shrink-0">
+                                    <i class="fa-solid fa-hotel text-lg"></i>
+                                </div>
+                                <div class="text-left">
+                                    <h4 class="font-bold text-slate-800 text-sm mb-1">안심 기숙사 지원 안내</h4>
+                                    <p class="text-xs text-slate-500 leading-relaxed font-light">자체 <strong class="text-mint-600 font-bold">안전 기숙사</strong>를 보유하여 대학생 프로그램 참가 시 방학 중 무상 기숙 연수생활이 가능합니다.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 pt-6 border-t border-slate-200/50 text-[11px] text-slate-500">
+                        * 비영리민간단체 법령에 의거 정식 등록 관리되어 투명하고 안전한 서비스를 약속합니다.
+                    </div>
+                </div>
+
+                <!-- 3 Branches (Right) -->
+                <div class="lg:col-span-7 flex flex-col justify-between reveal">
+                    <div>
+                        <span class="text-mint-500 font-extrabold text-sm uppercase tracking-widest mb-2 block">LOCATIONS</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">대구 거점 3대 지사 네트워크</h2>
+                        <p class="text-slate-500 font-light text-sm mb-8 leading-relaxed">이용자가 계시는 대구 어디서나 쉽게 내방하고 안전하게 활동할 수 있도록 최적의 상징적 인프라 공간 3곳을 상시 가동하고 있습니다.</p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <!-- Head office -->
+                            <div class="bg-white p-6 rounded-2xl border border-slate-100 hover:border-mint-200 transition-all duration-300 shadow-sm flex flex-col justify-between min-h-[180px] text-left">
+                                <div>
+                                    <span class="inline-block bg-deepblue-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full mb-3">본사</span>
+                                    <h4 class="font-bold text-slate-900 text-sm mb-2">협회 본사</h4>
+                                    <p class="text-xs text-slate-500 leading-normal font-light">대구 서구 국채보상로34길 21 4층</p>
+                                </div>
+                                <div class="mt-4 pt-4 border-t border-slate-100 text-[11px] text-slate-400">
+                                    <i class="fa-solid fa-phone mr-1"></i> 대표전화 연결 가능
+                                </div>
+                            </div>
+
+                            <!-- Suseong Branch -->
+                            <div class="bg-white p-6 rounded-2xl border border-slate-100 hover:border-mint-200 transition-all duration-300 shadow-sm flex flex-col justify-between min-h-[180px] text-left">
+                                <div>
+                                    <span class="inline-block bg-mint-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full mb-3">지사</span>
+                                    <h4 class="font-bold text-slate-900 text-sm mb-2">수성지사</h4>
+                                    <p class="text-xs text-slate-500 leading-normal font-light">대구 수성구 화랑로2길 39 1,2층</p>
+                                </div>
+                                <div class="mt-4 pt-4 border-t border-slate-100 text-[11px] text-slate-400">
+                                    <i class="fa-solid fa-phone mr-1"></i> 수성구 전용 돌봄반
+                                </div>
+                            </div>
+
+                            <!-- Dalseo Branch -->
+                            <div class="bg-white p-6 rounded-2xl border border-slate-100 hover:border-mint-200 transition-all duration-300 shadow-sm flex flex-col justify-between min-h-[180px] text-left">
+                                <div>
+                                    <span class="inline-block bg-mint-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full mb-3">지사</span>
+                                    <h4 class="font-bold text-slate-900 text-sm mb-2">달서구지사</h4>
+                                    <p class="text-xs text-slate-500 leading-normal font-light">대구 달서구 성서로 420 성서메가타운 4층</p>
+                                </div>
+                                <div class="mt-4 pt-4 border-t border-slate-100 text-[11px] text-slate-400">
+                                    <i class="fa-solid fa-phone mr-1"></i> 성서권역 자립센터
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Direct Call Action Info Banner -->
+                    <div class="mt-8 bg-mint-50 border border-mint-100 rounded-2xl p-4 flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-left">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-mint-500 text-white flex items-center justify-center">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-slate-800">지사 연결 및 상담문의 통합안내</h4>
+                                <p class="text-xs text-slate-500">모든 지사는 공통 안내번호를 통해 동일하게 배정 및 안내됩니다.</p>
+                            </div>
+                        </div>
+                        <a href="tel:0507-1396-9124" class="text-deepblue-500 font-extrabold text-base hover:underline">
+                            0507-1396-9124
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 md:py-28 bg-white">
+        <div class="container mx-auto px-4 max-w-7xl">
+            <!-- Header Text -->
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <span class="text-deepblue-500 font-extrabold text-sm uppercase tracking-widest mb-2 block">OUR SERVICES</span>
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 mb-4">함께 살아가는 5대 특화 복지 서비스</h2>
+                <p class="text-slate-500 font-light text-sm sm:text-base">당사자의 권리를 존중하고 전 생애주기별 자립을 돕는 완성형 케어 모델입니다.</p>
+            </div>
+
+            <!-- Service Grid (5 Cards layout - responsive grid) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Service 1: Daytime Activity -->
+                <div class="bg-slate-50 rounded-3xl p-8 shadow-sm border border-slate-100 hover:border-mint-200 hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between text-left">
+                    <div>
+                        <div class="w-14 h-14 bg-mint-100 text-mint-600 rounded-2xl flex items-center justify-center text-2xl mb-6">
+                            <i class="fa-solid fa-sun"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">발달장애인 주간활동서비스</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed mb-6 font-light">
+                            성인 발달장애인의 가치 있고 행복한 일상을 보장하기 위해 지역사회의 인프라와 결합하여 정서 교류, 체육 활동, 문화 예술 탐방 등의 유익한 일과 프로그램을 수행합니다.
+                        </p>
+                    </div>
+                    <ul class="space-y-2 text-xs text-slate-600 border-t border-slate-200/60 pt-4 font-medium">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-mint-500"></i> 소그룹 중심의 맞춤형 자조활동 유닛</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-mint-500"></i> 대구 일대 체육/영화/전시 외부 탐방동행</li>
+                    </ul>
+                </div>
+
+                <!-- Service 2: After-school Activity -->
+                <div class="bg-slate-50 rounded-3xl p-8 shadow-sm border border-slate-100 hover:border-mint-200 hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between text-left">
+                    <div>
+                        <div class="w-14 h-14 bg-deepblue-50 text-deepblue-500 rounded-2xl flex items-center justify-center text-2xl mb-6">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">발달장애인 청소년방과후활동</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed mb-6 font-light">
+                            학교 수업을 마친 방과 후 돌봄 공백을 완벽히 메우고, 청소년기 핵심 감각 발달을 위한 창의적 놀이, 인지 자극 클래스, 자립 훈련 기초 교육을 제공합니다.
+                        </p>
+                    </div>
+                    <ul class="space-y-2 text-xs text-slate-600 border-t border-slate-200/60 pt-4 font-medium">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-deepblue-500"></i> 안전한 등하교 이동 동행 셔틀 제공</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-deepblue-500"></i> 미술 치료, 심리 음악, 보드게임 발달 자극</li>
+                    </ul>
+                </div>
+
+                <!-- Service 3: Volunteering -->
+                <div class="bg-slate-50 rounded-3xl p-8 shadow-sm border border-slate-100 hover:border-mint-200 hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between text-left">
+                    <div>
+                        <div class="w-14 h-14 bg-pointorange-50 text-pointorange-500 rounded-2xl flex items-center justify-center text-2xl mb-6">
+                            <i class="fa-solid fa-hands-holding-heart"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">발달장애인과 함께하는 봉사활동</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed mb-6 font-light">
+                            단순 수혜 대상자에서 벗어나, 비장애인 동반 봉사 파트너와 1:1 연대하여 지역사회 환경보호 활동, 나눔 행사에 주도적으로 동참해 큰 사회적 성취감을 도모합니다.
+                        </p>
+                    </div>
+                    <ul class="space-y-2 text-xs text-slate-600 border-t border-slate-200/60 pt-4 font-medium">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-pointorange-500"></i> 대구 수변 구역 가꾸기 등 상시 환경 정화</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-pointorange-500"></i> 장애인-비장애인 사회 통합 봉사단 매칭</li>
+                    </ul>
+                </div>
+
+                <!-- Service 4: Job Search Assistance -->
+                <div class="bg-slate-50 rounded-3xl p-8 shadow-sm border border-slate-100 hover:border-mint-200 hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between text-left">
+                    <div>
+                        <div class="w-14 h-14 bg-slate-200 text-slate-700 rounded-2xl flex items-center justify-center text-2xl mb-6">
+                            <i class="fa-solid fa-briefcase"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">장애인구직도움활동</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed mb-6 font-light">
+                            구직을 희망하는 장애 성인들의 실질 자립 경제를 지원하기 위해 맞춤 포트폴리오 설계, 직업 훈련 실습실 운영 및 전담 면접 동행, 우수 매칭 기업 취직을 제공합니다.
+                        </p>
+                    </div>
+                    <ul class="space-y-2 text-xs text-slate-600 border-t border-slate-200/60 pt-4 font-medium">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-slate-700"></i> 모의 직무 적성 테스트 및 1:1 진로 상담</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-slate-700"></i> 바리스타, 모바일 조립 등 특화 직무 연수</li>
+                    </ul>
+                </div>
+
+                <!-- Service 5: University Student Activity (Highlighted / Dormitory) -->
+                <div class="bg-gradient-to-br from-mint-50 to-deepblue-50/50 rounded-3xl p-8 shadow-md border-2 border-mint-200 hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between lg:col-span-2 lg:flex-row lg:items-center lg:gap-8 text-left">
+                    <div class="lg:flex-1">
+                        <div class="flex items-center flex-wrap gap-2 mb-4">
+                            <div class="w-12 h-12 bg-mint-500 text-white rounded-xl flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-hotel"></i>
+                            </div>
+                            <span class="inline-flex items-center gap-1 px-3 py-1 bg-pointorange-500 text-white text-[10px] font-extrabold rounded-full animate-pulse">
+                                <i class="fa-solid fa-bed text-[9px]"></i> 자체 기숙사 무상 지원 가능
+                            </span>
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-black text-slate-900 mb-3">
+                            대학생발달장애인 학기중·방학중 활동
+                        </h3>
+                        <p class="text-slate-500 text-sm leading-relaxed mb-6 lg:mb-0 font-light">
+                            대학 환경 적응을 돕는 캠퍼스 맞춤형 멘토링은 물론, 돌봄 공백이 생기기 쉬운 기나긴 <strong>방학 기간 중 자체 보유한 전용 안전 기숙사</strong>에서 기거하며 독립 생활 훈련과 집중 학습 패키지를 마음껏 이수할 수 있습니다.
+                        </p>
+                    </div>
+                    
+                    <div class="bg-white p-5 rounded-2xl border border-mint-100 flex-shrink-0 lg:min-w-[280px]">
+                        <h4 class="font-bold text-xs text-slate-400 uppercase tracking-wider mb-3">Dormitory 특화 혜택</h4>
+                        <ul class="space-y-2.5 text-xs text-slate-700 font-semibold">
+                            <li class="flex items-center gap-2 text-mint-600">
+                                <i class="fa-solid fa-circle-check text-mint-500"></i> 대학생 방학 중 기숙사 생활 가능
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-slate-400"></i> 통학 멘토링 연계 프로그램
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-slate-400"></i> 자립을 위한 밀착 정서 서포터
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Warm Interactive Feature Spotlight Section -->
+    <section class="relative bg-deepblue-900 text-white overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12 min-h-[500px] items-stretch">
+            
+            <!-- Left Information Content -->
+            <div class="lg:col-span-6 px-6 py-16 sm:px-12 sm:py-20 lg:p-24 flex flex-col justify-center relative z-10 text-left">
+                <div class="absolute -top-10 -left-10 w-60 h-60 bg-mint-500/10 rounded-full filter blur-3xl opacity-50"></div>
+                
+                <span class="text-mint-400 font-extrabold text-sm tracking-wider mb-2 uppercase block">GUARDIAN SATISFACTION</span>
+                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold mb-6 leading-snug">
+                    단 1초의 부재에도 안심하도록,<br>
+                    안심 에스코트 & 리포트 서비스
+                </h2>
+                <p class="text-slate-300 font-light mb-8 leading-relaxed text-sm sm:text-base">
+                    아이가 복지 지사에 정상 도착했는지, 기숙사 생활은 원만하게 하는지 노심초사하시는 보호자분들의 염려를 잘 알고 있습니다. 한국사회복지서비스협회는 당일 돌봄 내역, 감각 자극 참여도, 전공 활동 사진을 당일 카카오톡 및 보호자 소통 전용 리포트로 상세하게 발송하여 일상 속 완전한 투명성과 신뢰를 실현합니다.
+                </p>
+
+                <!-- Checkpoints list -->
+                <div class="space-y-4">
+                    <div class="flex items-start gap-3">
+                        <div class="w-6 h-6 rounded-full bg-mint-500/20 text-mint-400 flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <i class="fa-solid fa-check text-xs"></i>
+                        </div>
+                        <p class="text-sm font-medium text-slate-200">실시간 등하교 및 거주지 안심 발송 시스템</p>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="w-6 h-6 rounded-full bg-mint-500/20 text-mint-400 flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <i class="fa-solid fa-check text-xs"></i>
+                        </div>
+                        <p class="text-sm font-medium text-slate-200">활동 도우미 자격 및 프로필 전면 사전 투명 공개</p>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="w-6 h-6 rounded-full bg-mint-500/20 text-mint-400 flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <i class="fa-solid fa-check text-xs"></i>
+                        </div>
+                        <p class="text-sm font-medium text-slate-200">매주 1회 영양 식단 및 기숙사 정밀 점검 모니터링</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Bleed Image with fallback -->
+            <div class="lg:col-span-6 relative min-h-[300px] lg:min-h-full overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&q=80&w=800" 
+                     alt="선생님과 따뜻하게 눈을 맞추며 대화하는 안심 돌봄 현장" 
+                     class="absolute inset-0 w-full h-full object-cover"
+                     onerror="this.onerror=null; this.src='https://placehold.co/800x600/10b981/ffffff?text=Caring+Warm+Hands';">
+                <div class="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-deepblue-900 via-deepblue-900/50 to-transparent"></div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Activity Gallery Section -->
+    <section id="gallery" class="py-20 md:py-28 bg-white">
+        <div class="container mx-auto px-4 max-w-7xl">
+            <!-- Header Text -->
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <span class="text-mint-500 font-extrabold text-sm uppercase tracking-widest mb-2 block">GALLERY</span>
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 mb-4">행복과 자립이 피어나는 현장</h2>
+                <p class="text-slate-500 font-light text-sm">대구 지사 및 기숙사 등에서 매주 피어나는 발달장애 대학생, 청소년들의 소중한 순간들입니다.</p>
+            </div>
+
+            <!-- Gallery Grid with clean responsive cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Gallery 1 -->
+                <div class="group relative overflow-hidden rounded-3xl shadow-sm border border-slate-100 hover:shadow-xl transition-all duration-500 text-left">
+                    <div class="aspect-[4/3] overflow-hidden relative bg-slate-100">
+                        <img src="https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&q=80&w=800" 
+                             alt="스스로 감각 미술 수업에 열중하는 주간 활동 모습" 
+                             class="w-full h-full object-cover transform group-hover:scale-105 transition-all duration-700"
+                             onerror="this.onerror=null; this.src='https://placehold.co/800x600/f8fafc/1e3b8a?text=Art+Therapy+Class';">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                            <span class="bg-mint-500 text-white text-xs font-bold px-3 py-1 rounded-full">주간활동서비스</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-bold text-slate-900 text-base mb-2 group-hover:text-deepblue-500 transition-colors">자유로운 감성 발산을 위한 미술 치유 반</h4>
+                        <p class="text-xs text-slate-400">스스로 색채를 믹싱하며 표현력을 극대화하는 미술 통합 강좌</p>
+                    </div>
+                </div>
+
+                <!-- Gallery 2 -->
+                <div class="group relative overflow-hidden rounded-3xl shadow-sm border border-slate-100 hover:shadow-xl transition-all duration-500 text-left">
+                    <div class="aspect-[4/3] overflow-hidden relative bg-slate-100">
+                        <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&q=80&w=800" 
+                             alt="구직 훈련을 마친 바리스타 실습 모습" 
+                             class="w-full h-full object-cover transform group-hover:scale-105 transition-all duration-700"
+                             onerror="this.onerror=null; this.src='https://placehold.co/800x600/f8fafc/1e3b8a?text=Job+Training';">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                            <span class="bg-deepblue-500 text-white text-xs font-bold px-3 py-1 rounded-full">구직도움 프로그램</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-bold text-slate-900 text-base mb-2 group-hover:text-deepblue-500 transition-colors">카페 음료 제조 훈련 및 모의 면접 과정</h4>
+                        <p class="text-xs text-slate-400">대구의 파트너사 취업 연계를 목적으로 고도화된 집중 훈련 과정</p>
+                    </div>
+                </div>
+
+                <!-- Gallery 3 -->
+                <div class="group relative overflow-hidden rounded-3xl shadow-sm border border-slate-100 hover:shadow-xl transition-all duration-500 text-left">
+                    <div class="aspect-[4/3] overflow-hidden relative bg-slate-100">
+                        <img src="https://images.unsplash.com/photo-1516534775068-ba3e84589d90?auto=format&fit=crop&q=80&w=800" 
+                             alt="대학생 기숙형 집중 연수 교육" 
+                             class="w-full h-full object-cover transform group-hover:scale-105 transition-all duration-700"
+                             onerror="this.onerror=null; this.src='https://placehold.co/800x600/f8fafc/1e3b8a?text=Dormitory+Life';">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                            <span class="bg-pointorange-500 text-white text-xs font-bold px-3 py-1 rounded-full">기숙사 생활체험</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-bold text-slate-900 text-base mb-2 group-hover:text-deepblue-500 transition-colors">방학 기간 안심 기숙사 생활 훈련</h4>
+                        <p class="text-xs text-slate-400">독립적인 식사 준비, 정리정돈 및 학우들과의 공동체 생활 집중 적응</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="reviews" class="py-20 md:py-28 bg-[#F8FAFC]">
+        <div class="container mx-auto px-4 max-w-7xl">
+            <!-- Header Text -->
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <span class="text-deepblue-500 font-extrabold text-sm uppercase tracking-widest mb-2 block">TESTIMONIALS</span>
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 mb-4">보호자분들이 보내주신 신뢰의 편지</h2>
+                <p class="text-slate-500 font-light text-sm">실제 협회에서 변화와 성장을 만들어낸 가족분들의 생생한 체험기입니다.</p>
+            </div>
+
+            <!-- Card Layout 3 Columns Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Review Card 1 -->
+                <div class="bg-white p-8 rounded-[2rem] shadow-sm border border-slate-100 hover:shadow-lg transition-all duration-300 flex flex-col justify-between text-left">
+                    <div>
+                        <!-- Stars -->
+                        <div class="flex items-center gap-1 text-pointorange-500 mb-6">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-8 italic">
+                            "아이가 일반 대학에 진학하면서 적응도 못 하고 방학 때는 혼자 방에만 있어 우울감이 극에 달했습니다. 그런데 한국사회복지서비스협회의 방학중 기숙사 생활 프로그램 덕분에, 친구들과 어울려 스스로 빨래도 하고 규칙적인 생활을 하는 대단한 변화를 보였습니다. 평생의 한을 푼 기분입니다."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-4 pt-4 border-t border-slate-50">
+                        <div class="w-10 h-10 rounded-full bg-mint-100 text-mint-700 flex items-center justify-center font-bold">
+                            강
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm">보호자 강지수 님</h4>
+                            <span class="text-[11px] text-slate-400">대학생 발달장애인 기숙 프로그램 이용</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review Card 2 -->
+                <div class="bg-white p-8 rounded-[2rem] shadow-sm border border-slate-100 hover:shadow-lg transition-all duration-300 flex flex-col justify-between text-left">
+                    <div>
+                        <!-- Stars -->
+                        <div class="flex items-center gap-1 text-pointorange-500 mb-6">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-8 italic">
+                            "학교 졸업 후 구직이 안 돼 하루 종일 막막했던 우리 청년 자녀가 주간 활동에서 사회 교류 훈련을 받고 구직 도움 매칭까지 연계되었습니다. 대구의 좋은 뷰티 연계 기업에 입사해 당당하게 직장에 출퇴근하고 월급을 타서 가족들에게 선물할 때 정말 펑펑 울었습니다. 협회 지사 선생님들 감사합니다."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-4 pt-4 border-t border-slate-50">
+                        <div class="w-10 h-10 rounded-full bg-deepblue-100 text-deepblue-700 flex items-center justify-center font-bold">
+                            임
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm">보호자 임선영 님</h4>
+                            <span class="text-[11px] text-slate-400">장애인 구직 및 주간활동 서비스 이용</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review Card 3 -->
+                <div class="bg-white p-8 rounded-[2rem] shadow-sm border border-slate-100 hover:shadow-lg transition-all duration-300 flex flex-col justify-between text-left">
+                    <div>
+                        <!-- Stars -->
+                        <div class="flex items-center gap-1 text-pointorange-500 mb-6">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-8 italic">
+                            "맞벌이 부부라 방과 후에 초등 중등 학령기 아이 케어가 가장 아픈 손가락이었는데, 대구 내 지사에서 안전하게 차량 이동부터 감각 창의 치료까지 공백 없이 완벽히 서포트해 주십니다. 매일 당일 활동 사진과 안심 상태 보고서를 소통창으로 주시니 안심하고 일할 수 있습니다."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-4 pt-4 border-t border-slate-50">
+                        <div class="w-10 h-10 rounded-full bg-pointorange-100 text-pointorange-600 flex items-center justify-center font-bold">
+                            최
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm">보호자 최무용 님</h4>
+                            <span class="text-[11px] text-slate-400">발달장애인 청소년방과후활동 이용</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Consultation & Request (Contact Form) Section -->
+    <section id="contact" class="py-20 md:py-28 bg-white relative overflow-hidden">
+        <!-- Decoration background -->
+        <div class="absolute -bottom-40 -right-40 w-96 h-96 bg-deepblue-500/5 rounded-full filter blur-3xl"></div>
+        <div class="absolute top-10 -left-40 w-96 h-96 bg-mint-500/5 rounded-full filter blur-3xl"></div>
+
+        <div class="container mx-auto px-4 max-w-6xl relative z-10">
+            <div class="bg-gradient-to-br from-deepblue-50 to-white rounded-[3rem] p-8 sm:p-12 md:p-16 border border-slate-100 shadow-2xl">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    
+                    <!-- Left Copy Area -->
+                    <div class="lg:col-span-5 text-center lg:text-left">
+                        <span class="text-mint-600 font-extrabold text-sm uppercase tracking-widest mb-2 block">CONTACT US</span>
+                        <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 leading-tight mb-6">
+                            기본 상담부터 기숙사 문의까지,<br class="hidden sm:inline">
+                            지금 바로 물어보세요.
+                        </h2>
+                        <p class="text-slate-500 text-sm sm:text-base font-light mb-8 leading-relaxed">
+                            발달장애인 지정 복지카드를 소지하고 계신 대구, 경북, 경산, 달성 보호자님이라면 누구든 가배정 및 체험 프로그램 상담이 가능합니다. 24시간 이내 전문 복지사가 전화를 드립니다.
+                        </p>
+
+                        <!-- Quick Kakao button and support info -->
+                        <div class="flex flex-col gap-4 max-w-sm mx-auto lg:mx-0">
+                            <a href="https://pf.kakao.com" target="_blank" class="w-full py-4 bg-[#FEE500] hover:bg-[#FEE500]/95 text-[#191919] font-bold rounded-2xl flex items-center justify-center gap-3 transition-all hover:scale-[1.02] shadow-sm text-sm">
+                                <i class="fa-solid fa-comment text-xl"></i> 카카오톡 1:1 간편 안심채널 연결
+                            </a>
+                            <div class="flex flex-col justify-center lg:justify-start items-center lg:items-start gap-3.5 text-slate-500 text-sm mt-4 text-left">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-8 h-8 rounded-full bg-mint-50 text-mint-600 flex items-center justify-center">
+                                        <i class="fa-solid fa-phone"></i>
+                                    </div>
+                                    <span>전국 통합 상담: <strong class="text-slate-800 font-bold">0507-1396-9124</strong></span>
+                                </div>
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-8 h-8 rounded-full bg-mint-50 text-mint-600 flex items-center justify-center">
+                                        <i class="fa-solid fa-envelope"></i>
+                                    </div>
+                                    <span>협회 공식 이메일: <strong class="text-slate-800 font-bold">kwelfare777@naver.com</strong></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Form Area -->
+                    <div class="lg:col-span-7 bg-white p-6 sm:p-10 rounded-3xl shadow-xl border border-slate-100 text-left">
+                        <form id="consultation-form" onsubmit="handleFormSubmit(event)">
+                            <div class="space-y-6">
+                                <!-- Name Input -->
+                                <div>
+                                    <label for="user-name" class="block text-sm font-bold text-slate-700 mb-2">신청자 성함 (보호자 또는 단체명) <span class="text-red-500">*</span></label>
+                                    <input type="text" id="user-name" required placeholder="성함 또는 단체명을 입력해 주세요" 
+                                           class="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-mint-500 focus:bg-white text-sm transition-all">
+                                </div>
+
+                                <!-- Contact Number Input -->
+                                <div>
+                                    <label for="user-phone" class="block text-sm font-bold text-slate-700 mb-2">연락 가능한 전화번호 <span class="text-red-500">*</span></label>
+                                    <input type="tel" id="user-phone" required placeholder="예시: 010-1234-5678" 
+                                           class="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-mint-500 focus:bg-white text-sm transition-all">
+                                </div>
+
+                                <!-- Service Selector -->
+                                <div>
+                                    <label for="service-type" class="block text-sm font-bold text-slate-700 mb-2">희망 및 관심 복지서비스 선택 <span class="text-red-500">*</span></label>
+                                    <select id="service-type" required 
+                                            class="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-mint-500 focus:bg-white text-sm transition-all text-slate-600">
+                                        <option value="" disabled selected>희망 서비스를 분류해 주세요</option>
+                                        <option value="daytime">발달장애인 주간활동서비스</option>
+                                        <option value="afterschool">발달장애인 청소년방과후활동</option>
+                                        <option value="volunteer">발달장애인과 함께하는 봉사활동</option>
+                                        <option value="jobhelp">장애인구직도움활동</option>
+                                        <option value="university">대학생발달장애인 학기중·방학중 활동 (기숙사 상담포함)</option>
+                                        <option value="others">기타 지사 방문 및 단순 제휴 문의</option>
+                                    </select>
+                                </div>
+
+                                <!-- Details TextArea -->
+                                <div>
+                                    <label for="user-message" class="block text-sm font-bold text-slate-700 mb-2">상담 희망 내용 또는 특이사항 (기숙사 사용 희망 등)</label>
+                                    <textarea id="user-message" rows="4" placeholder="대상자의 성별, 연령, 현재 복지카드 보유 여부, 기숙사 입주 희망 기간을 간단히 메모해 주시면 배정이 더욱 신속하게 진행됩니다." 
+                                              class="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-mint-500 focus:bg-white text-sm transition-all"></textarea>
+                                </div>
+
+                                <!-- Terms Checklist -->
+                                <div class="flex items-start gap-2 pt-2">
+                                    <input type="checkbox" id="privacy-agree" required 
+                                           class="mt-1 w-4 h-4 text-mint-500 focus:ring-mint-500 border-slate-300 rounded focus:ring-2 cursor-pointer">
+                                    <label for="privacy-agree" class="text-xs text-slate-500 leading-normal cursor-pointer select-none">
+                                        개인정보 보호법에 의거한 상담 목적 수집 및 전화를 통한 안내 절차에 동의합니다. (필수)
+                                    </label>
+                                </div>
+
+                                <!-- Submit Button -->
+                                <button type="submit" class="w-full py-4 bg-deepblue-500 hover:bg-deepblue-600 text-white font-bold rounded-2xl shadow-lg shadow-deepblue-500/20 transition-all hover:-translate-y-0.5 text-center text-sm cursor-pointer">
+                                    안심 상담 무료 신청하기
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Beautiful Success Modal (Replaces browser alert!) -->
+    <div id="success-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="bg-white rounded-[2.5rem] max-w-md w-full p-8 md:p-10 shadow-2xl transform scale-95 transition-all duration-300 relative text-center">
+            <!-- Icon -->
+            <div class="w-16 h-16 bg-mint-500 text-white rounded-2xl flex items-center justify-center mx-auto mb-6 text-2xl shadow-lg shadow-mint-500/30">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <!-- Title -->
+            <h3 class="text-xl md:text-2xl font-extrabold text-slate-900 mb-2">상담 접수가 성공적으로 완료되었습니다!</h3>
+            <p class="text-xs sm:text-sm text-slate-500 leading-relaxed mb-6">
+                남겨주신 전화를 토대로 대구 지사의 전문 복지 코디네이터가 영업일 기준 <strong>24시간 이내</strong>에 신속히 정식 안내 전화를 드리겠습니다.
+            </p>
+            <!-- Receipt Box -->
+            <div class="bg-slate-50 p-4 rounded-2xl text-left text-xs text-slate-600 mb-6 space-y-1.5 border border-slate-100">
+                <div>• <span class="font-bold text-slate-800">접수자:</span> <span id="modal-res-name">홍길동</span> 님</div>
+                <div>• <span class="font-bold text-slate-800">연락처:</span> <span id="modal-res-phone">010-1234-5678</span></div>
+                <div>• <span class="font-bold text-slate-800">선택 서비스:</span> <span id="modal-res-service" class="text-mint-600 font-semibold">대학생발달장애인 활동</span></div>
+            </div>
+            <!-- Action Button -->
+            <button onclick="closeSuccessModal()" class="w-full py-3.5 bg-deepblue-500 hover:bg-deepblue-600 text-white font-bold rounded-xl text-sm transition-all cursor-pointer">
+                확인했습니다
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer Area -->
+    <footer class="bg-slate-900 text-slate-400 py-16 text-left border-t border-slate-800">
+        <div class="container mx-auto px-4 max-w-7xl">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-12 pb-12 border-b border-slate-800">
+                
+                <!-- Footer Info / Column 1 -->
+                <div class="md:col-span-5 space-y-4">
+                    <div class="flex items-center gap-2 text-white">
+                        <div class="w-8 h-8 bg-gradient-to-tr from-deepblue-500 to-mint-500 rounded-lg flex items-center justify-center text-white font-bold">
+                            <i class="fa-solid fa-hands-holding-child text-sm"></i>
+                        </div>
+                        <span class="font-extrabold text-base tracking-tight">한국사회복지서비스협회</span>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed font-light">
+                        본 단체는 발달장애인의 전생애 생활 안전 및 권리 증진을 목적으로 활동하는 행정청 정식 등록 비영리민간단체입니다. 대구, 경산, 달성군, 경상북도의 발달장애인 지정 복지카드 소유자를 위한 전용 활동지원 및 기숙 훈련 프로그램을 선도합니다.
+                    </p>
+                    <div class="flex gap-3 text-slate-400 text-lg">
+                        <a href="#" class="hover:text-white transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="hover:text-white transition-colors"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#" class="hover:text-white transition-colors"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="#" class="hover:text-white transition-colors"><i class="fa-brands fa-blog"></i></a>
+                    </div>
+                </div>
+
+                <!-- Footer Quick Links / Column 2 -->
+                <div class="md:col-span-3 space-y-4">
+                    <h4 class="text-white text-sm font-bold">협회 바로가기</h4>
+                    <ul class="space-y-2 text-xs font-light">
+                        <li><a href="#about" class="hover:text-white transition-colors">협회 미션과 정체성</a></li>
+                        <li><a href="#eligibility" class="hover:text-white transition-colors">이용 자격 및 적용 대상</a></li>
+                        <li><a href="#services" class="hover:text-white transition-colors">5대 주요 서비스 목록</a></li>
+                        <li><a href="#reviews" class="hover:text-white transition-colors">보호자 생생 후기</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact details / Column 3 -->
+                <div class="md:col-span-4 space-y-4">
+                    <h4 class="text-white text-sm font-bold">운영 정보 및 본사·지사 주소</h4>
+                    <ul class="space-y-2 text-[11px] leading-relaxed font-light text-slate-400">
+                        <li class="flex items-center gap-2 text-slate-200 font-semibold text-xs"><i class="fa-solid fa-phone text-mint-500"></i> 대표문의: 0507-1396-9124</li>
+                        <li class="flex items-center gap-2 text-slate-200 font-semibold text-xs"><i class="fa-solid fa-envelope text-mint-500"></i> 이메일: kwelfare777@naver.com</li>
+                        <li class="border-t border-slate-800 pt-3 mt-2">
+                            <span class="block text-slate-200 font-semibold mb-0.5">협회 본사</span>
+                            <span>대구 서구 국채보상로34길 21 4층</span>
+                        </li>
+                        <li>
+                            <span class="block text-slate-200 font-semibold mb-0.5">수성지사</span>
+                            <span>대구 수성구 화랑로2길 39 1,2층</span>
+                        </li>
+                        <li>
+                            <span class="block text-slate-200 font-semibold mb-0.5">달서구지사</span>
+                            <span>대구 달서구 성서로 420 성서메가타운 4층</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Copyright and legal information -->
+            <div class="pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] text-slate-500 font-light">
+                <div class="flex flex-wrap justify-center md:justify-start gap-4">
+                    <span>단체명: 비영리민간단체 한국사회복지서비스협회</span>
+                    <span>공동 관리 주소 정보 일괄 동시 적용</span>
+                    <a href="#" class="hover:text-slate-400 font-medium">개인정보처리방침</a>
+                    <a href="#" class="hover:text-slate-400">이용약관</a>
+                </div>
+                <p>Copyright © 2026 한국사회복지서비스협회 All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Simple Interactivity Scripts -->
+    <script>
+        // Header Scroll Interaction
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('main-header');
+            if (window.scrollY > 50) {
+                header.classList.add('py-2', 'shadow-md');
+                header.classList.remove('py-4', 'md:py-5', 'shadow-sm');
+            } else {
+                header.classList.remove('py-2', 'shadow-md');
+                header.classList.add('py-4', 'md:py-5', 'shadow-sm');
+            }
+        });
+
+        // Intersection Observer for Butter-Smooth Reveal Animations
+        document.addEventListener("DOMContentLoaded", function() {
+            const reveals = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target); // Animates once on scroll
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: "0px 0px -50px 0px"
+            });
+
+            reveals.forEach(reveal => {
+                observer.observe(reveal);
+            });
+        });
+
+        // Mobile Menu Toggling
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+
+        menuToggle.addEventListener('click', toggleMenu);
+
+        function toggleMenu() {
+            mobileMenu.classList.toggle('hidden');
+            if (mobileMenu.classList.contains('hidden')) {
+                menuIcon.className = "fa-solid fa-bars text-2xl";
+            } else {
+                menuIcon.className = "fa-solid fa-xmark text-2xl";
+            }
+        }
+
+        // Handle Success Modal Logic (No Alert Guarantee!)
+        const successModal = document.getElementById('success-modal');
+        
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            
+            // Extract field values
+            const name = document.getElementById('user-name').value;
+            const phone = document.getElementById('user-phone').value;
+            const serviceSelector = document.getElementById('service-type');
+            const serviceText = serviceSelector.options[serviceSelector.selectedIndex].text;
+
+            // Populate Modal values
+            document.getElementById('modal-res-name').innerText = name;
+            document.getElementById('modal-res-phone').innerText = phone;
+            document.getElementById('modal-res-service').innerText = serviceText;
+
+            // Show Custom Modal (Using premium CSS Transitions)
+            successModal.classList.remove('opacity-0', 'pointer-events-none');
+            successModal.querySelector('.transform').classList.remove('scale-95');
+            successModal.querySelector('.transform').classList.add('scale-100');
+
+            // Reset original form fields safely
+            document.getElementById('consultation-form').reset();
+        }
+
+        function closeSuccessModal() {
+            successModal.classList.add('opacity-0', 'pointer-events-none');
+            successModal.querySelector('.transform').classList.add('scale-95');
+            successModal.querySelector('.transform').classList.remove('scale-100');
+        }
+    </script>
+</body>
+</html>
